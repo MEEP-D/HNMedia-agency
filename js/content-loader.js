@@ -413,7 +413,7 @@ window.openApplyModal = function(pos) {
   function partnerLogo(p, sizeClass){ 
     var src = (typeof p==='string')?p:(p&&(p.image||p.logo||p.url))||''; 
     var h = sizeClass || 'h-20';
-    return `<div class="flex-shrink-0 mx-8 ${h} flex items-center justify-center hover:scale-110 transition-transform duration-300"><img src="${src}" class="h-full w-auto object-contain" loading="lazy"></div>`; 
+    return `<div class="flex-shrink-0 mx-8 ${h} flex items-center justify-center hover:scale-110 transition-transform duration-300"><img src="${src}" alt="${(p&&p.name)||''}" class="h-full w-auto object-contain" loading="lazy"></div>`; 
   }
 
   function renderMarqueeSection(list, title, direction, sizeClass) {
@@ -458,7 +458,7 @@ window.openApplyModal = function(pos) {
 
     var strategicHtml = '';
     if (strategicList.length > 0) {
-        strategicHtml = renderMarqueeSection(strategicList, TR('Đối tác chiến lược','Strategic Partner'), 'right', 'h-24');
+        strategicHtml = renderMarqueeSection(strategicList, TR('Đối tác chiến lược','Strategic Partner'), 'right', 'h-12 md:h-20');
     }
     var trustedHtml = '';
     if (trustedList.length > 0) {

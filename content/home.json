@@ -17,8 +17,18 @@
   "partners": [
     {
       "is_strategic": true,
-      "name": "Xưởng IN88",
-      "image": "/images/images-1-.jfif"
+      "name": "TikTok Ads",
+      "image": "/images/partners/tiktok-ads.png"
+    },
+    {
+      "is_strategic": true,
+      "name": "TIKTAG.VN",
+      "image": "/images/partners/tiktag.png"
+    },
+    {
+      "is_strategic": true,
+      "name": "VTVcab",
+      "image": "/images/partners/vtvcab.png"
     },
     {
       "is_strategic": false,
