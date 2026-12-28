@@ -168,6 +168,42 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEbGfCFIAIA5
 // 2. Token bảo mật (Phải khớp với biến TOKEN trong file code.gs)
 const API_TOKEN = "HNMEDIA_FORM_2025"; 
 
+// Form chỉ có ô email (bản tin, tư vấn khóa học): gửi về cùng Google Sheet với form Liên hệ
+window.submitEmailForm = async function(event, subject, successMessage) {
+    event.preventDefault();
+    const form = event.target;
+    const btn = form.querySelector('button[type="submit"]');
+    const email = form.querySelector('input[type="email"]').value.trim();
+    btn.disabled = true;
+    btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+    try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+                token: API_TOKEN,
+                type: 'contact',
+                name: '(Chỉ để lại email)',
+                email: email,
+                phone: '(không có)',
+                subject: subject,
+                message: subject + ' - gửi từ ' + window.location.pathname
+            }),
+            headers: { "Content-Type": "text/plain;charset=utf-8" }
+        });
+        const result = await response.json();
+        if (result.result !== 'success') throw new Error(result.message || 'Lỗi không xác định từ Server');
+        form.reset();
+        alert(successMessage);
+    } catch (error) {
+        console.error(error);
+        alert('Chưa gửi được, vui lòng thử lại hoặc gọi hotline. (' + error.message + ')');
+    } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+    }
+};
+
 // ============================================================
 // HÀM MỞ MODAL & XỬ LÝ GỬI FORM
 // ============================================================
@@ -377,7 +413,7 @@ window.openApplyModal = function(pos) {
   function partnerLogo(p, sizeClass){ 
     var src = (typeof p==='string')?p:(p&&(p.image||p.logo||p.url))||''; 
     var h = sizeClass || 'h-20';
-    return `<div class="flex-shrink-0 mx-8 ${h} flex items-center justify-center hover:scale-110 transition-transform duration-300"><img src="${src}" class="h-full w-auto object-contain" loading="lazy"></div>`; 
+    return `<div class="flex-shrink-0 mx-8 ${h} flex items-center justify-center hover:scale-110 transition-transform duration-300"><img src="${src}" alt="${(p&&p.name)||''}" class="h-full w-auto object-contain" loading="lazy"></div>`; 
   }
 
   function renderMarqueeSection(list, title, direction, sizeClass) {
@@ -422,7 +458,7 @@ window.openApplyModal = function(pos) {
 
     var strategicHtml = '';
     if (strategicList.length > 0) {
-        strategicHtml = renderMarqueeSection(strategicList, TR('Đối tác chiến lược','Strategic Partner'), 'right', 'h-24');
+        strategicHtml = renderMarqueeSection(strategicList, TR('Đối tác & nền tảng','Partners & Platforms'), 'right', 'h-12 md:h-20');
     }
     var trustedHtml = '';
     if (trustedList.length > 0) {
@@ -1122,7 +1158,7 @@ function renderAbout(el, data) {
              </div>
              <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">${TR('Chưa biết bắt đầu từ đâu?','Don\'t know where to start?')}</h2>
              <p class="text-slate-500 mb-8 text-lg max-w-2xl mx-auto">${TR('Đừng lo lắng, hãy để lại thông tin để nhận lộ trình học tập cá nhân hóa miễn phí từ chuyên gia.','Don\'t worry, leave your info to receive a free personalized learning path from experts.')}</p>
-             <form class="max-w-md mx-auto relative flex items-center" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký!');">
+             <form class="max-w-md mx-auto relative flex items-center" onsubmit="submitEmailForm(event, 'Tư vấn khóa học', 'Cảm ơn bạn đã đăng ký!')">
                 <input type="email" required placeholder="${TR('Nhập email của bạn...','Enter your email...')}" class="w-full bg-slate-50 border border-slate-200 rounded-full py-4 pl-6 pr-36 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all">
                 <button type="submit" class="absolute right-1.5 top-1.5 bottom-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-full px-6 transition-colors shadow-md text-sm">
                     ${TR('Tư vấn','Get Advice')}
@@ -1426,7 +1462,7 @@ function renderAbout(el, data) {
              <h2 class="text-3xl font-bold mb-4">${TR('Đăng ký nhận bản tin','Subscribe to our Newsletter')}</h2>
              <p class="text-slate-300 mb-8 max-w-lg mx-auto">${TR('Nhận những bài viết mới nhất, tài liệu chuyên sâu và ưu đãi độc quyền trực tiếp vào email của bạn.','Get the latest articles, in-depth resources and exclusive offers directly to your email.')}</p>
              
-             <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onsubmit="event.preventDefault(); alert('Đã đăng ký!');">
+             <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onsubmit="submitEmailForm(event, 'Đăng ký nhận bản tin', 'Đã đăng ký!')">
                  <input type="email" placeholder="Email address" required class="flex-1 bg-white/10 border border-white/20 rounded-xl px-5 py-3.5 text-white placeholder-slate-400 outline-none focus:bg-white/20 focus:border-emerald-500 transition-all">
                  <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-3.5 rounded-xl transition-colors shadow-lg">
                     ${TR('Đăng ký','Subscribe')}
@@ -1859,7 +1895,7 @@ function renderContact(el, data) {
             <div class="mt-8 pt-8 border-t border-slate-100">
                 <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">${TR('Mạng xã hội','Follow Us')}</h3>
                 <div class="flex gap-4">
-                    ${data.facebook ? `<a href="${data.facebook}" target="_blank" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/30"><i data-lucide="facebook" class="w-5 h-5"></i></a>` : ''}
+                    ${data.facebook ? `<a href="${data.facebook}" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/30"><svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>` : ''}
                     ${data.zalo ? `<a href="${data.zalo}" target="_blank" class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/30 font-bold text-xs">Zalo</a>` : ''}
                 </div>
             </div>
