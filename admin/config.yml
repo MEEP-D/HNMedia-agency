@@ -196,6 +196,8 @@ collections:
               - { label: Mô tả, name: description, widget: text }
               - { label: Icon/Ảnh, name: image, widget: image, required: false }
               - { label: Giá gói, name: price, widget: string, required: false }
+              - { label: Ghi chú giá (VAT...), name: price_note, widget: string, required: false }
+              - { label: Thời gian, name: duration, widget: string, required: false }
               - { label: Số lượng, name: quantity, widget: string, required: false }
               - label: Nội dung chi tiết (có mục này thì gói hiển thị dạng khối rộng)
                 name: details

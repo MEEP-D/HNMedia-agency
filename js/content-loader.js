@@ -123,8 +123,8 @@
                 ${TF(g,'content').split('\n').filter(l => l.trim()).map(l => `<li class="flex gap-2.5 text-sm text-slate-600 leading-relaxed"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-emerald-600"></i><span>${l.trim()}</span></li>`).join('')}
             </ul>
         </div>`).join('');
-    var facts = [[TR('Chi phí gói','Package price'), TF(s,'price')], [TR('Sản xuất','Production'), TF(s,'quantity')]].filter(f => f[1]).map(f => `
-        <div><dt class="text-sm text-slate-500">${f[0]}</dt><dd class="text-2xl md:text-3xl font-bold text-emerald-700 whitespace-nowrap">${f[1]}</dd></div>`).join('');
+    var facts = [[TR('Chi phí gói','Package price'), TF(s,'price'), TF(s,'price_note')], [TR('Thời gian','Duration'), TF(s,'duration')], [TR('Số lượng','Quantity'), TF(s,'quantity')]].filter(f => f[1]).map(f => `
+        <div><dt class="text-sm text-slate-500">${f[0]}</dt><dd class="text-2xl md:text-3xl font-bold text-emerald-700 whitespace-nowrap">${f[1]}</dd>${f[2] ? `<dd class="text-sm text-slate-500 mt-1">${f[2]}</dd>` : ''}</div>`).join('');
 
     return `
       <article class="col-span-full bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-10" data-aos="fade-up">

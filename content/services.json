@@ -64,6 +64,42 @@
         }
       ],
       "note": "Số lượng video, lịch quay và thời gian triển khai cụ thể được hai bên thống nhất chi tiết trong quá trình triển khai."
+    },
+    {
+      "title": "Gói Đồng Hành Xây Kênh, Triển Khai Kênh Mới Từ A-Z",
+      "description": "Dành cho bạn đang bắt đầu một kênh mới và cần người đi cùng từng bước. Trong 1 tháng, HN Media viết kịch bản, hướng dẫn bạn cách quay, edit video, làm ảnh bìa, đăng bài và tối ưu kênh, với tối đa 100 video.",
+      "image": "/images/dich-vu/goi-dong-hanh-xay-kenh.webp",
+      "price": "14.999.000đ",
+      "price_note": "Giá trọn gói, chưa bao gồm VAT 8%",
+      "duration": "1 tháng",
+      "quantity": "Tối đa 100 video",
+      "details": [
+        {
+          "title": "Viết kịch bản chi tiết",
+          "content": "Viết kịch bản từ A đến Z cho video\nBám theo xu hướng đang được quan tâm\nNội dung đúng tệp khách hàng của bạn"
+        },
+        {
+          "title": "Hướng dẫn cách quay",
+          "content": "Hướng dẫn setup góc quay và bố cục khung hình\nHướng dẫn bố trí ánh sáng\nTư vấn thiết bị quay phù hợp"
+        },
+        {
+          "title": "Edit video chuyên nghiệp",
+          "content": "Cắt ghép, hoàn thiện video\nTrám cảnh (B-roll) và thêm hiệu ứng\nChọn nhạc theo trend"
+        },
+        {
+          "title": "Làm ảnh bìa đồng bộ",
+          "content": "Thiết kế thumbnail cho video\nẢnh bìa đồng nhất với thương hiệu, giúp kênh nhìn gọn gàng và dễ nhận ra"
+        },
+        {
+          "title": "Đăng video và tối ưu kênh",
+          "content": "Lên lịch đăng video\nTối ưu tiêu đề, caption và hashtag"
+        },
+        {
+          "title": "Đồng hành 1 tháng",
+          "content": "Tư vấn, hỗ trợ trong suốt quá trình triển khai\nĐiều chỉnh liên tục theo tình hình thực tế của kênh"
+        }
+      ],
+      "note": "Cần tư vấn nhanh, gọi hotline 076 604 1234 hoặc 0329 668 886."
     }
   ],
   "sections": [],
