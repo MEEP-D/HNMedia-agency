@@ -458,7 +458,7 @@ window.openApplyModal = function(pos) {
 
     var strategicHtml = '';
     if (strategicList.length > 0) {
-        strategicHtml = renderMarqueeSection(strategicList, TR('Đối tác chiến lược','Strategic Partner'), 'right', 'h-12 md:h-20');
+        strategicHtml = renderMarqueeSection(strategicList, TR('Đối tác & nền tảng','Partners & Platforms'), 'right', 'h-12 md:h-20');
     }
     var trustedHtml = '';
     if (trustedList.length > 0) {
