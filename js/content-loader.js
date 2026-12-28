@@ -114,6 +114,34 @@
     return `<div ${cardBase(i)}>${img}<div class="p-5 flex flex-col flex-1"><div class="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2">${TF(s,'title')}</div><p class="text-sm text-slate-500 leading-relaxed line-clamp-3">${TF(s,'description')}</p></div></div>`; 
   }
 
+  // Gói dịch vụ có nội dung chi tiết (details): hiển thị khối rộng, ảnh báo giá xem trọn vẹn
+  function servicePackage(s){
+    var groups = (s.details || []).map(g => `
+        <div class="rounded-2xl bg-slate-50 p-6">
+            <h4 class="font-bold text-slate-900 mb-3">${TF(g,'title')}</h4>
+            <ul class="space-y-2.5">
+                ${TF(g,'content').split('\n').filter(l => l.trim()).map(l => `<li class="flex gap-2.5 text-sm text-slate-600 leading-relaxed"><i data-lucide="check" class="w-4 h-4 mt-1 shrink-0 text-emerald-600"></i><span>${l.trim()}</span></li>`).join('')}
+            </ul>
+        </div>`).join('');
+    var facts = [[TR('Chi phí gói','Package price'), TF(s,'price')], [TR('Sản xuất','Production'), TF(s,'quantity')]].filter(f => f[1]).map(f => `
+        <div><dt class="text-sm text-slate-500">${f[0]}</dt><dd class="text-2xl md:text-3xl font-bold text-emerald-700 whitespace-nowrap">${f[1]}</dd></div>`).join('');
+
+    return `
+      <article class="col-span-full bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-10" data-aos="fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            ${s.image ? `<a href="${s.image}" target="_blank" rel="noopener" class="block rounded-2xl overflow-hidden border border-slate-100" title="${TR('Xem ảnh cỡ lớn','View full size')}"><img src="${s.image}" alt="${TR('Báo giá','Price sheet')}: ${TF(s,'title')}" class="w-full h-auto" loading="lazy"></a>` : ''}
+            <div>
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-900 leading-snug mb-4">${TF(s,'title')}</h3>
+                <p class="text-slate-600 leading-relaxed mb-6">${TF(s,'description')}</p>
+                ${facts ? `<dl class="flex flex-wrap gap-x-10 gap-y-4 mb-8">${facts}</dl>` : ''}
+                <a href="contact.html" data-page-link="contact" class="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white font-bold px-8 py-3.5 hover:bg-emerald-700 transition-colors">${TR('Đăng ký tư vấn gói này','Ask about this package')}<i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+        ${groups ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8 md:mt-10">${groups}</div>` : ''}
+        ${s.note ? `<p class="mt-6 text-sm text-slate-500 leading-relaxed"><strong class="text-slate-700">${TR('Lưu ý','Note')}:</strong> ${TF(s,'note')}</p>` : ''}
+      </article>`;
+  }
+
   function courseCard(c, i){ 
     var img = c.image ? `<div class="relative h-48 overflow-hidden bg-slate-50 border-b border-slate-100"><img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="${c.image}" alt="${TF(c,'title')}" loading="lazy"></div>` : ''; 
     var link = `?page=course-detail&id=${c.slug}`;
@@ -1005,7 +1033,7 @@ function renderAbout(el, data) {
                 </div>
                 
                 <div class="${gridThree()}">
-                    ${data.items.map((t, i) => serviceCard(t, i)).join('')}
+                    ${data.items.map((t, i) => t.details && t.details.length ? servicePackage(t) : serviceCard(t, i)).join('')}
                 </div>
             </div>
         </section>`;
