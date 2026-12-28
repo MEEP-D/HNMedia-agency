@@ -2,9 +2,45 @@
   "title": "Các Dự Án Tiêu Biểu",
   "items": [
     {
-      "title": "Chiến dịch ra mắt sản phẩm A",
-      "result": "Tăng 200% nhận diện thương hiệu",
-      "image": "/images/penci_ai_image_1764864234613.jpg"
+      "slug": "workshop-thuc-chien-chi-hoi-lu-hanh-quang-ninh",
+      "title": "Workshop Thực Chiến Chi Hội Lữ Hành Quảng Ninh",
+      "result": "2 ngày chia sẻ trước hội trường hơn 60 người về livestream, quay video, xây kênh TikTok và ứng dụng AI.",
+      "image": "/images/thanh-tuu/workshop-quang-ninh.webp",
+      "date": "8h - 17h, ngày 19 - 20/10/2026",
+      "location": "Khách sạn Hạ Long Palace, Hoàng Quốc Việt, Bãi Cháy, Quảng Ninh",
+      "attendees": "Hơn 60 người",
+      "article": [
+        {
+          "heading": "",
+          "content": "Trong hai ngày 19 và 20/10/2026, HN Media cùng Chi hội Lữ hành Quảng Ninh tổ chức Workshop Thực Chiến tại khách sạn Hạ Long Palace, Bãi Cháy. Hội trường có hơn 60 người tham dự.\nWorkshop đi theo tinh thần \"Kiến thức thực tế, ứng dụng thực chiến, tạo giá trị bền vững\". Với người làm du lịch, khách thường xem một điểm đến qua video trước khi quyết định đặt tour, nên biết tự làm nội dung là một lợi thế rõ ràng. Chương trình vì vậy tập trung vào 5 nội dung gắn trực tiếp với việc làm kênh và bán hàng trên nền tảng số."
+        },
+        {
+          "heading": "1. Livestream",
+          "content": "Livestream giúp doanh nghiệp lữ hành giới thiệu tour, trả lời câu hỏi và tư vấn cho nhiều khách cùng một lúc. Phần này đi vào những việc cần nắm khi lên sóng:\n- Chuẩn bị nội dung và kịch bản trước buổi live\n- Cách dẫn dắt, giữ người xem ở lại\n- Tương tác và giải đáp thắc mắc của khách ngay trong buổi live"
+        },
+        {
+          "heading": "2. Chính sách nền tảng",
+          "content": "Một video hay vẫn có thể bị hạn chế hiển thị nếu vi phạm quy định. Hiểu chính sách nền tảng giúp kênh phát triển an toàn và lâu dài:\n- Những quy định cần biết trước khi đăng video hoặc livestream\n- Các lỗi dễ gặp khiến nội dung bị cảnh báo\n- Cách kiểm tra nội dung trước khi đăng"
+        },
+        {
+          "heading": "3. Kỹ năng quay video",
+          "content": "Cảnh đẹp là lợi thế sẵn có của Quảng Ninh, nhưng cần quay đúng cách để người xem dừng lại. Nội dung hướng tới việc tự quay được video phục vụ công việc hằng ngày:\n- Chọn góc quay và bố cục khung hình\n- Tận dụng ánh sáng khi quay ngoài trời và trong nhà\n- Quay đủ cảnh để dễ dựng thành video hoàn chỉnh"
+        },
+        {
+          "heading": "4. Chiến lược xây kênh TikTok và content",
+          "content": "Đăng video đều chưa đủ, kênh cần có định hướng rõ để thu hút đúng khách hàng:\n- Xác định kênh dành cho ai và nói về điều gì\n- Lên các tuyến nội dung phù hợp với ngành lữ hành\n- Theo dõi kết quả để điều chỉnh những video tiếp theo"
+        },
+        {
+          "heading": "5. Ứng dụng AI vào sản xuất nội dung",
+          "content": "AI giúp rút ngắn nhiều bước khi làm nội dung, phù hợp với đội ngũ ít người:\n- Tìm ý tưởng và viết kịch bản nhanh hơn\n- Hỗ trợ tạo hình ảnh, video\n- Kết hợp AI với trải nghiệm thật để nội dung không bị rập khuôn"
+        },
+        {
+          "heading": "Cảm ơn Chi hội Lữ hành Quảng Ninh",
+          "content": "HN Media cảm ơn Chi hội Lữ hành Quảng Ninh và tất cả anh chị đã tham dự. Nếu doanh nghiệp hoặc hiệp hội của bạn muốn tổ chức một workshop tương tự, hãy liên hệ với HN Media để được tư vấn nội dung phù hợp."
+        }
+      ],
+      "attachment_image": "/images/thanh-tuu/workshop-quang-ninh-poster.webp",
+      "attachment_pdf": "/files/workshop-chi-hoi-lu-hanh-quang-ninh.pdf"
     },
     {
       "title": "Tối ưu quảng cáo B",
