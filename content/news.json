@@ -43,11 +43,6 @@
         }
       ]
     },
-
-    /* --------------------------------------------------------------------- */
-    /* ------------------------- BÀI BÁO MỚI 1 ----------------------------- */
-    /* --------------------------------------------------------------------- */
-
     {
       "slug": "hanh-trinh-phat-trien-hn-media-2025",
       "title": "HN Media: Hành trình vươn lên thành đơn vị truyền thông dẫn đầu khu vực",
@@ -61,15 +56,10 @@
           "type": "cta",
           "title": "Xem thêm các dự án tiêu biểu",
           "ctaText": "Khám phá ngay",
-          "ctaLink": "projects.html"
+          "ctaLink": "portfolio.html"
         }
       ]
     },
-
-    /* --------------------------------------------------------------------- */
-    /* ------------------------- BÀI BÁO MỚI 2 ----------------------------- */
-    /* --------------------------------------------------------------------- */
-
     {
       "slug": "giai-phap-tmdt-hn-media-2025",
       "title": "Giải pháp TMĐT & Livestream của HN Media giúp doanh nghiệp tăng trưởng đột phá",
