@@ -195,6 +195,17 @@ collections:
               - { label: Tên dịch vụ, name: title, widget: string }
               - { label: Mô tả, name: description, widget: text }
               - { label: Icon/Ảnh, name: image, widget: image, required: false }
+              - { label: Giá gói, name: price, widget: string, required: false }
+              - { label: Số lượng, name: quantity, widget: string, required: false }
+              - label: Nội dung chi tiết (có mục này thì gói hiển thị dạng khối rộng)
+                name: details
+                widget: list
+                required: false
+                collapsed: true
+                fields:
+                  - { label: Tiêu đề nhóm, name: title, widget: string }
+                  - { label: Nội dung (mỗi dòng một ý), name: content, widget: text }
+              - { label: Lưu ý, name: note, widget: text, required: false }
 
       # --- COURSES ---
       - file: content/courses.json
