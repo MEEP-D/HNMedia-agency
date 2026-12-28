@@ -260,7 +260,9 @@ collections:
                 fields:
                   - { label: Tiêu đề phần, name: heading, widget: string, required: false }
                   - { label: Nội dung, name: content, widget: text, hint: "Mỗi dòng một đoạn. Bắt đầu bằng gạch ngang và dấu cách để tạo gạch đầu dòng" }
-              - { label: Ảnh poster cuối bài, name: attachment_image, widget: image, required: false }
+              - { label: Chữ trên nút liên hệ, name: cta_text, widget: string, required: false }
+              - { label: Tiêu đề phần ảnh cuối bài, name: attachment_title, widget: string, required: false }
+              - { label: Ảnh cuối bài, name: attachment_image, widget: image, required: false }
               - { label: File PDF, name: attachment_pdf, widget: file, required: false }
 
       # --- CAREERS ---

@@ -1231,11 +1231,11 @@ function renderAbout(el, data) {
         <div><dt class="text-sm text-slate-500 mb-1">${f[0]}</dt><dd class="font-bold text-slate-900 leading-snug">${f[1]}</dd></div>`).join('');
     var article = (item.article || []).map(a => `
         <section>${a.heading ? `<h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">${TF(a,'heading')}</h2>` : ''}${articleText(TF(a,'content'))}</section>`).join('');
-    var poster = item.attachment_image ? `<img src="${item.attachment_image}" alt="${TR('Poster chương trình','Event poster')}: ${TF(item,'title')}" class="w-full h-auto rounded-2xl" loading="lazy">` : '';
+    var poster = item.attachment_image ? `<img src="${item.attachment_image}" alt="${TF(item,'attachment_title') || TR('Hình ảnh sự kiện','Event photo')}: ${TF(item,'title')}" class="w-full h-auto rounded-2xl" loading="lazy">` : '';
     var attachment = (poster || item.attachment_pdf) ? `
         <section class="mt-12 pt-10 border-t border-slate-200">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                <h2 class="text-2xl font-bold text-slate-900">${TR('Nội dung chương trình','Programme')}</h2>
+                <h2 class="text-2xl font-bold text-slate-900">${TF(item,'attachment_title') || TR('Hình ảnh sự kiện','Event photo')}</h2>
                 ${item.attachment_pdf ? `<a href="${item.attachment_pdf}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-900 hover:border-emerald-600 hover:text-emerald-700 transition-colors"><i data-lucide="file-text" class="w-4 h-4"></i>${TR('Xem file PDF','Open PDF')}</a>` : ''}
             </div>
             <div class="max-w-xl mx-auto">${item.attachment_pdf && poster ? `<a href="${item.attachment_pdf}" target="_blank" rel="noopener" class="block">${poster}</a>` : poster}</div>
@@ -1247,9 +1247,9 @@ function renderAbout(el, data) {
         <h1 class="text-3xl md:text-5xl font-bold text-slate-900 leading-tight md:leading-tight mb-5">${TF(item,'title')}</h1>
         <p class="text-lg text-slate-600 leading-relaxed mb-8">${TF(item,'result')}</p>
         <img src="${item.image}" alt="${TF(item,'title')}" class="w-full h-auto rounded-2xl mb-8">
-        ${facts ? `<dl class="grid grid-cols-1 sm:grid-cols-3 gap-6 bg-white border border-slate-200 rounded-2xl p-6 mb-10">${facts}</dl>` : ''}
+        ${facts ? `<dl class="grid grid-cols-1 sm:grid-flow-col sm:auto-cols-fr gap-6 bg-white border border-slate-200 rounded-2xl p-6 mb-10">${facts}</dl>` : ''}
         <div class="text-slate-700 text-base md:text-lg leading-relaxed">${article}</div>
-        <a href="contact.html" data-page-link="contact" class="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white font-bold px-8 py-3.5 mt-4 hover:bg-emerald-700 transition-colors">${TR('Liên hệ tổ chức workshop','Contact us about a workshop')}<i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+        <a href="contact.html" data-page-link="contact" class="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white font-bold px-8 py-3.5 mt-4 hover:bg-emerald-700 transition-colors">${TF(item,'cta_text') || TR('Liên hệ tư vấn','Contact us')}<i data-lucide="arrow-right" class="w-5 h-5"></i></a>
         ${attachment}
       </article>`;
   }
