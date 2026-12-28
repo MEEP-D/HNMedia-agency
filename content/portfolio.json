@@ -40,12 +40,38 @@
         }
       ],
       "attachment_image": "/images/thanh-tuu/workshop-quang-ninh-poster.webp",
-      "attachment_pdf": "/files/workshop-chi-hoi-lu-hanh-quang-ninh.pdf"
+      "attachment_pdf": "/files/workshop-chi-hoi-lu-hanh-quang-ninh.pdf",
+      "attachment_title": "Nội dung chương trình",
+      "cta_text": "Liên hệ tổ chức workshop"
     },
     {
-      "title": "Tối ưu quảng cáo B",
-      "result": "Giảm 30% CPA, tăng 50% chuyển đổi",
-      "image": "/images/penci_ai_image_1764864234613.jpg"
+      "slug": "mega-livestream-11-booth-aptamil",
+      "title": "Sự Kiện Mega Livestream Độc Quyền 11 Booth Live Cho Nhãn Hàng Sữa Aptamil",
+      "result": "11 booth live đầy đủ thiết bị, đội ngũ 11 người vận hành, chạy trơn tru trong 1 ngày.",
+      "image": "/images/thanh-tuu/mega-live-aptamil.webp",
+      "date": "1 ngày",
+      "attendees": "11 booth live, 11 nhân sự vận hành",
+      "article": [
+        {
+          "heading": "",
+          "content": "HN Media triển khai sự kiện Mega Livestream độc quyền cho nhãn hàng sữa Aptamil với 11 booth live hoạt động trong cùng một ngày.\nVới nhiều booth đặt chung một không gian, khâu chuẩn bị quyết định phần lớn kết quả: thiết bị phải đủ và đồng bộ, mỗi vị trí phải có người phụ trách rõ ràng để các phiên live diễn ra liên tục."
+        },
+        {
+          "heading": "Thiết bị tại mỗi booth live",
+          "content": "Cả 11 booth được trang bị đầy đủ, mỗi booth gồm:\n- 1 máy tính\n- 1 máy ảnh\n- 2 đèn live\n- 1 phông xanh"
+        },
+        {
+          "heading": "Đội ngũ vận hành",
+          "content": "HN Media bố trí đội ngũ 11 người vận hành cho 11 booth, theo sát hoạt động livestream trong suốt sự kiện."
+        },
+        {
+          "heading": "Kết quả",
+          "content": "Toàn bộ 11 booth live vận hành trơn tru trong 1 ngày.\nCảm ơn nhãn hàng Aptamil và toàn bộ ekip đã đồng hành cùng HN Media trong sự kiện này. Nếu bạn cần triển khai livestream nhiều booth cho nhãn hàng, hãy liên hệ để được tư vấn."
+        }
+      ],
+      "cta_text": "Liên hệ triển khai livestream",
+      "attachment_title": "Ekip tại sự kiện",
+      "attachment_image": "/images/thanh-tuu/mega-live-aptamil-doi-ngu.webp"
     }
   ],
   "cover": "/images/beautyplus-image-enhancer-1764864089943.jpg",
