@@ -33,7 +33,22 @@
     {
       "is_strategic": false,
       "name": "Jangmi Clinic",
-      "image": "/images/images-2-.jfif"
+      "image": "/images/partners/jangmi-clinic.png"
+    },
+    {
+      "is_strategic": false,
+      "name": "De Faifo",
+      "image": "/images/partners/de-faifo.png"
+    },
+    {
+      "is_strategic": false,
+      "name": "Aptamil",
+      "image": "/images/partners/aptamil.png"
+    },
+    {
+      "is_strategic": false,
+      "name": "An Bình Dolphin",
+      "image": "/images/partners/an-binh.png"
     }
   ],
   "featured_partner_logo": "/images/images.jfif"

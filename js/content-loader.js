@@ -410,17 +410,17 @@ window.openApplyModal = function(pos) {
 
   // --- 7. HOME SPECIALIZED RENDERERS ---
 
-  function partnerLogo(p, sizeClass){ 
+  function partnerLogo(p, sizeClass, imgClass){ 
     var src = (typeof p==='string')?p:(p&&(p.image||p.logo||p.url))||''; 
     var h = sizeClass || 'h-20';
-    return `<div class="flex-shrink-0 mx-8 ${h} flex items-center justify-center hover:scale-110 transition-transform duration-300"><img src="${src}" alt="${(p&&p.name)||''}" class="h-full w-auto object-contain" loading="lazy"></div>`; 
+    return `<div class="flex-shrink-0 mx-8 ${h} flex items-center justify-center hover:scale-110 transition-transform duration-300"><img src="${src}" alt="${(p&&p.name)||''}" class="h-full w-auto object-contain ${imgClass||''}" loading="lazy"></div>`; 
   }
 
-  function renderMarqueeSection(list, title, direction, sizeClass) {
+  function renderMarqueeSection(list, title, direction, sizeClass, imgClass) {
     if(!list || !list.length) return '';
     var fullList = [...list, ...list, ...list, ...list]; 
     var animClass = direction === 'right' ? 'animate-scroll-right' : 'animate-scroll-left';
-    var track = `<div class="flex marquee-track ${animClass}">${fullList.map(p => partnerLogo(p, sizeClass)).join('')}</div>`;
+    var track = `<div class="flex marquee-track ${animClass}">${fullList.map(p => partnerLogo(p, sizeClass, imgClass)).join('')}</div>`;
     var duration = Math.max(30, list.length * 5); 
 
     return `
@@ -462,7 +462,10 @@ window.openApplyModal = function(pos) {
     }
     var trustedHtml = '';
     if (trustedList.length > 0) {
-        trustedHtml = renderMarqueeSection(trustedList, TR('Được tin tưởng bởi','Trusted By'), 'left', 'h-16');
+        // Logo vuông khá hẹp: lặp thêm cho đủ kín chiều ngang màn hình lớn
+        var filled = trustedList;
+        while (filled.length < 8) filled = filled.concat(trustedList);
+        trustedHtml = renderMarqueeSection(filled, TR('Khách Hàng Hợp Tác Truyền Thông','Media Collaboration Clients'), 'left', 'h-24 md:h-28', 'rounded-2xl border border-slate-200 bg-white');
     }
 
     return styles + strategicHtml + trustedHtml;
