@@ -606,7 +606,7 @@ window.openApplyModal = function(pos) {
       if (!prt || !prt.items || prt.items.length === 0) return '';
       
       const items = prt.items.slice(0, 6).map((item, i) => `
-        <div class="snap-center shrink-0 w-[85vw] sm:w-[400px] relative group rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-lg" data-aos="fade-up" data-aos-delay="${i * 100}">
+        <${portfolioHref(item) ? `a href="${portfolioHref(item)}" data-page-link="portfolio-detail"` : 'div'} class="block snap-center shrink-0 w-[85vw] sm:w-[400px] relative group rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-lg" data-aos="fade-up" data-aos-delay="${i * 100}">
             <img src="${item.image}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
             <div class="absolute bottom-0 left-0 right-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
@@ -614,7 +614,7 @@ window.openApplyModal = function(pos) {
                 <h3 class="text-2xl font-bold text-white mb-2 leading-tight">${TF(item, 'title')}</h3>
                 <p class="text-slate-300 text-sm line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-200">${TF(item, 'result')}</p>
             </div>
-        </div>
+        </${portfolioHref(item) ? 'a' : 'div'}>
       `).join('');
 
       return `
@@ -1205,6 +1205,55 @@ function renderAbout(el, data) {
   // ============================================================
   // [NEW] PORTFOLIO PAGE RENDERER (UPGRADED)
   // ============================================================
+  // Dự án có bài viết (slug + article) thì thẻ dự án mở được trang chi tiết
+  function portfolioHref(item){ return item.slug && item.article && item.article.length ? `portfolio.html?page=portfolio-detail&id=${item.slug}` : ''; }
+
+  // Mỗi dòng là một đoạn văn; dòng bắt đầu bằng "- " là gạch đầu dòng
+  function articleText(text){
+    var out = '', list = '';
+    var flush = () => { if(list){ out += `<ul class="list-disc pl-5 mb-5 space-y-2 marker:text-emerald-600">${list}</ul>`; list = ''; } };
+    (text || '').split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
+        if(l.startsWith('- ')) { list += `<li>${l.slice(2)}</li>`; }
+        else { flush(); out += `<p class="mb-5">${l}</p>`; }
+    });
+    flush();
+    return out;
+  }
+
+  function renderPortfolioDetail(el, data) {
+    var item = (data.items || []).find(x => x.slug && x.slug === q('id'));
+    if(!item){ el.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-20 text-center font-bold text-slate-400">${TR('Không tìm thấy bài viết','Article not found')}</div>`; return; }
+    document.title = TF(item,'title') + ' - HN MEDIA';
+    var desc = document.querySelector('meta[name="description"]');
+    if(desc) desc.setAttribute('content', TF(item,'result'));
+
+    var facts = [[TR('Thời gian','Time'), TF(item,'date')], [TR('Địa điểm','Venue'), TF(item,'location')], [TR('Quy mô','Attendance'), TF(item,'attendees')]].filter(f => f[1]).map(f => `
+        <div><dt class="text-sm text-slate-500 mb-1">${f[0]}</dt><dd class="font-bold text-slate-900 leading-snug">${f[1]}</dd></div>`).join('');
+    var article = (item.article || []).map(a => `
+        <section>${a.heading ? `<h2 class="text-2xl font-bold text-slate-900 mt-10 mb-4">${TF(a,'heading')}</h2>` : ''}${articleText(TF(a,'content'))}</section>`).join('');
+    var poster = item.attachment_image ? `<img src="${item.attachment_image}" alt="${TR('Poster chương trình','Event poster')}: ${TF(item,'title')}" class="w-full h-auto rounded-2xl" loading="lazy">` : '';
+    var attachment = (poster || item.attachment_pdf) ? `
+        <section class="mt-12 pt-10 border-t border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <h2 class="text-2xl font-bold text-slate-900">${TR('Nội dung chương trình','Programme')}</h2>
+                ${item.attachment_pdf ? `<a href="${item.attachment_pdf}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-900 hover:border-emerald-600 hover:text-emerald-700 transition-colors"><i data-lucide="file-text" class="w-4 h-4"></i>${TR('Xem file PDF','Open PDF')}</a>` : ''}
+            </div>
+            <div class="max-w-xl mx-auto">${item.attachment_pdf && poster ? `<a href="${item.attachment_pdf}" target="_blank" rel="noopener" class="block">${poster}</a>` : poster}</div>
+        </section>` : '';
+
+    el.innerHTML = `
+      <article class="max-w-3xl mx-auto px-4 py-10 md:py-14">
+        <a href="portfolio.html" data-page-link="portfolio" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-emerald-700 transition-colors mb-6"><i data-lucide="arrow-left" class="w-4 h-4"></i>${TR('Tất cả thành tựu','All projects')}</a>
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900 leading-tight md:leading-tight mb-5">${TF(item,'title')}</h1>
+        <p class="text-lg text-slate-600 leading-relaxed mb-8">${TF(item,'result')}</p>
+        <img src="${item.image}" alt="${TF(item,'title')}" class="w-full h-auto rounded-2xl mb-8">
+        ${facts ? `<dl class="grid grid-cols-1 sm:grid-cols-3 gap-6 bg-white border border-slate-200 rounded-2xl p-6 mb-10">${facts}</dl>` : ''}
+        <div class="text-slate-700 text-base md:text-lg leading-relaxed">${article}</div>
+        <a href="contact.html" data-page-link="contact" class="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white font-bold px-8 py-3.5 mt-4 hover:bg-emerald-700 transition-colors">${TR('Liên hệ tổ chức workshop','Contact us about a workshop')}<i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+        ${attachment}
+      </article>`;
+  }
+
   function renderPortfolio(el, data) {
     // 1. HERO SECTION (Dark Premium Style)
     var coverImg = data.cover || 'images/hero/portfolio-placeholder.jpg';
@@ -1279,7 +1328,7 @@ function renderAbout(el, data) {
                 
                 <div class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                     ${data.items.map((item, i) => `
-                        <div class="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 cursor-pointer" data-aos="fade-up" data-aos-delay="${i * 100}">
+                        <${portfolioHref(item) ? `a href="${portfolioHref(item)}" data-page-link="portfolio-detail"` : 'div'} class="group block relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 cursor-pointer" data-aos="fade-up" data-aos-delay="${i * 100}">
                             <div class="relative aspect-[4/3] overflow-hidden">
                                 <img src="${item.image}" alt="${TF(item, 'title')}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                                 <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/60 transition-colors duration-300"></div>
@@ -1300,7 +1349,7 @@ function renderAbout(el, data) {
                                     <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all"></i>
                                 </div>
                             </div>
-                        </div>
+                        </${portfolioHref(item) ? 'a' : 'div'}>
                     `).join('')}
                 </div>
             </div>
@@ -2089,6 +2138,9 @@ function renderContact(el, data) {
 }
   // --- 9. MAIN LOAD LOGIC ---
   async function loadAndRenderContent(){
+    // Link chi tiết dạng ?page=...&id=... phải mở đúng bài khi tải lại hoặc được chia sẻ
+    var urlPage = q('page');
+    if(urlPage && /^[a-z-]+$/.test(urlPage)) document.body.dataset.page = urlPage;
     var page = document.body.dataset.page || 'home';
     var cfg = await fetchJson('content/config.json');
     var seo = await fetchJson('content/seo.json');
@@ -2122,6 +2174,10 @@ function renderContact(el, data) {
     else if (page === 'portfolio') {
         var portfolio = await fetchJson('content/portfolio.json');
         renderPortfolio(el, portfolio || {});
+    }
+    else if (page === 'portfolio-detail') {
+        var portfolioData = await fetchJson('content/portfolio.json');
+        renderPortfolioDetail(el, portfolioData || {});
     }
     else if (page === 'news') {
         var news = await fetchJson('content/news.json');

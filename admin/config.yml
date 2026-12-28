@@ -248,6 +248,20 @@ collections:
               - { label: Tên dự án, name: title, widget: string }
               - { label: Kết quả/Mô tả, name: result, widget: text }
               - { label: Ảnh minh họa, name: image, widget: image }
+              - { label: Slug (URL), name: slug, widget: string, required: false, hint: "Viết liền không dấu, gạch ngang. Cần có để mở được trang bài viết" }
+              - { label: Thời gian, name: date, widget: string, required: false }
+              - { label: Địa điểm, name: location, widget: string, required: false }
+              - { label: Quy mô, name: attendees, widget: string, required: false }
+              - label: Bài viết chi tiết
+                name: article
+                widget: list
+                required: false
+                collapsed: true
+                fields:
+                  - { label: Tiêu đề phần, name: heading, widget: string, required: false }
+                  - { label: Nội dung, name: content, widget: text, hint: "Mỗi dòng một đoạn. Bắt đầu bằng gạch ngang và dấu cách để tạo gạch đầu dòng" }
+              - { label: Ảnh poster cuối bài, name: attachment_image, widget: image, required: false }
+              - { label: File PDF, name: attachment_pdf, widget: file, required: false }
 
       # --- CAREERS ---
       - file: content/careers.json
