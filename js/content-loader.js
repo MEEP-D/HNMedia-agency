@@ -927,7 +927,7 @@ function renderAbout(el, data) {
            <div class="max-w-6xl mx-auto px-4">
               <div class="text-center mb-12">
                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full mb-4 inline-block">${TR('Con người','People')}</span>
-                  <h2 class="text-3xl font-bold text-slate-900">${TR('Đội ngũ chuyên gia','Our Experts')}</h2>
+                  <h2 class="text-2xl md:text-3xl font-bold text-slate-900">${TR('Ban Lãnh Đạo Công Ty','Company Leadership')}</h2>
               </div>
               <div class="${gridThree()}">
                   ${data.team.map((t, i) => personCard(t, i)).join('')}
