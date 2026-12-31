@@ -305,6 +305,9 @@ collections:
               - { label: Chú thích ảnh, name: image_caption, widget: string, required: false }
               - { label: Tác giả, name: author, widget: string, default: "Admin" }
               - { label: Ngày đăng, name: date, widget: datetime, format: "DD/MM/YYYY" }
+              - { label: Hẹn giờ đăng, name: publish_at, widget: datetime, format: "YYYY-MM-DDTHH:mm:ssZ", default: "", required: false, hint: "Để trống thì bài hiện ngay. Chọn giờ trong tương lai thì bài tự hiện khi tới giờ." }
+              - { label: Tiêu đề SEO, name: seo_title, widget: string, required: false, hint: "Tối đa khoảng 60 ký tự. Để trống thì dùng tiêu đề bài viết." }
+              - { label: Mô tả SEO, name: seo_description, widget: text, required: false, hint: "Tối đa khoảng 155 ký tự. Để trống thì dùng phần tóm tắt." }
               - { label: Nội dung chi tiết, name: body, widget: markdown }
 
       # --- CONTACT ---
