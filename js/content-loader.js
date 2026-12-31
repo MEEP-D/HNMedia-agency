@@ -41,6 +41,9 @@
 
   function q(name){ var s = new URLSearchParams(location.search); return s.get(name); }
   async function fetchJson(p){ try{ var r = await fetch(p); if(!r.ok) return null; return await r.json(); } catch(e){ return null; } }
+  // Bài có "publish_at" chỉ hiện trên web khi đã tới giờ đăng
+  function isPublished(item){ var t = item && item.publish_at ? Date.parse(item.publish_at) : NaN; return isNaN(t) || t <= Date.now(); }
+  async function fetchNews(){ var news = await fetchJson('content/news.json'); if(news && news.items) news.items = news.items.filter(isPublished); return news; }
   function lang(){ return document.body && document.body.dataset && document.body.dataset.lang==='en' ? 'en' : 'vi'; }
   function TF(obj, key){ var l = lang(); var ke = key + '_en'; return l==='en' && obj && obj[ke] ? obj[ke] : (obj && obj[key]) || ''; }
   function TR(vi, en){ return lang()==='en' ? (en||vi) : vi; }
@@ -51,6 +54,34 @@
     var m = document.querySelector('meta[name="description"]');
     if(!m){ m = document.createElement('meta'); m.setAttribute('name','description'); document.head.appendChild(m); }
     if(item && item.description){ m.setAttribute('content', item.description); }
+  }
+
+  // Thẻ SEO riêng cho từng bài tin tức: tiêu đề, mô tả, canonical, Open Graph, NewsArticle
+  var SITE_URL = 'https://digitalhnmedia.com/';
+  function headTag(tag, attr, name, valueAttr, value){
+    var el = document.head.querySelector(`${tag}[${attr}="${name}"]`);
+    if(!el){ el = document.createElement(tag); el.setAttribute(attr, name); document.head.appendChild(el); }
+    el.setAttribute(valueAttr, value);
+  }
+  function clearNewsSEO(){ document.head.querySelectorAll('link[rel="canonical"], meta[property^="og:"], #news-jsonld').forEach(e => e.remove()); }
+  function setNewsSEO(item){
+    var title = item.seo_title || TF(item,'title');
+    var desc = item.seo_description || TF(item,'summary');
+    var url = SITE_URL + 'news.html?page=news-detail&id=' + encodeURIComponent(item.slug);
+    var image = item.image ? new URL(item.image, SITE_URL).href : '';
+    var d = (item.date || '').split('/');
+    var published = item.publish_at || (d.length === 3 ? `${d[2]}-${d[1]}-${d[0]}` : '');
+    document.title = title + ' | HN MEDIA';
+    headTag('meta','name','description','content', desc);
+    headTag('link','rel','canonical','href', url);
+    var og = { type: 'article', title: title, description: desc, url: url, image: image, site_name: 'HN MEDIA', locale: 'vi_VN' };
+    Object.keys(og).forEach(k => { if(og[k]) headTag('meta','property','og:' + k,'content', og[k]); });
+    var ld = document.createElement('script');
+    ld.type = 'application/ld+json'; ld.id = 'news-jsonld';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: TF(item,'title'), description: desc,
+      image: image ? [image] : undefined, datePublished: published || undefined, mainEntityOfPage: url,
+      author: { '@type': 'Organization', name: item.author || 'HN MEDIA', url: SITE_URL }, publisher: { '@type': 'Organization', name: 'HN MEDIA', url: SITE_URL } });
+    document.head.appendChild(ld);
   }
 
   // --- 2. NAVIGATION ---
@@ -786,6 +817,7 @@ function setupSplashScreen(cfg) {
   function renderNewsDetail(el, news){
     var id = q('id'); var item = (news.items||[]).find(x=>x.slug===id);
     if(!item){ el.innerHTML = `<div class="max-w-6xl mx-auto px-4 py-20 text-center font-bold text-slate-400">Không tìm thấy tin tức</div>`; return; }
+    setNewsSEO(item);
      
     var head = h1(TF(item,'title')||'');
     var cover = item.image ? (`<figure class="mb-8"><div data-aos="zoom-in" class="relative rounded-2xl overflow-hidden shadow-lg"><img class="w-full h-auto object-cover" src="${item.image}" alt="${item.title||'Tin tức'}" loading="eager"></div>${item.image_caption ? `<figcaption class="mt-3 text-center text-sm text-slate-500">${TF(item,'image_caption')}</figcaption>` : ''}</figure>`) : '';
@@ -2144,6 +2176,7 @@ function renderContact(el, data) {
     var page = document.body.dataset.page || 'home';
     var cfg = await fetchJson('content/config.json');
     var seo = await fetchJson('content/seo.json');
+    clearNewsSEO();
     setSEO(seo, page, cfg);
      
     var brandEl = document.querySelector('a[data-page-link="home"]');
@@ -2180,11 +2213,11 @@ function renderContact(el, data) {
         renderPortfolioDetail(el, portfolioData || {});
     }
     else if (page === 'news') {
-        var news = await fetchJson('content/news.json');
+        var news = await fetchNews();
         renderNews(el, news || {});
     }
     else if(page === 'news-detail'){ 
-        var news = await fetchJson('content/news.json'); 
+        var news = await fetchNews();
         renderNewsDetail(el, news||{});
     }
     else if (page === 'careers') {
